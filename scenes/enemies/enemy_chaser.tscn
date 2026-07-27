@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_chaser.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 10.0
+
+[node name="EnemyChaser" type="CharacterBody2D"]
+z_index = 1
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1")
+base_hp = 6.0
+base_speed = 95.0
+contact_damage = 1
+contact_range = 22.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.35, 0.75, 0.35, 1)
+polygon = PackedVector2Array(10, 0, 7.07, 7.07, 0, 10, -7.07, 7.07, -10, 0, -7.07, -7.07, 0, -10, 7.07, -7.07)
+
+[node name="Eye1" type="Polygon2D" parent="."]
+color = Color(0.08, 0.15, 0.08, 1)
+polygon = PackedVector2Array(-5, -4, -2, -4, -2, 0, -5, 0)
+
+[node name="Eye2" type="Polygon2D" parent="."]
+color = Color(0.08, 0.15, 0.08, 1)
+polygon = PackedVector2Array(2, -4, 5, -4, 5, 0, 2, 0)
